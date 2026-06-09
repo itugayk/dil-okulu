@@ -1,0 +1,36 @@
+# Yerel test için docker-compose. Production'da Coolify + Dockerfile kullanılır.
+# Demo SQLite ile tek container olarak çalışır.
+
+services:
+  app:
+    build: .
+    image: lingua-dil-okulu:local
+    container_name: lingua-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      APP_NAME: "Lingua Dil Akademisi"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: http://localhost:8080
+      APP_LOCALE: tr
+      APP_TIMEZONE: Europe/Istanbul
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+      DB_CONNECTION: sqlite
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: public
+      MAIL_MAILER: log
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "true"
+    volumes:
+      - app-storage:/var/www/html/storage/app/public
+      - app-db:/var/www/html/database
+
+volumes:
+  app-storage:
+  app-db:
